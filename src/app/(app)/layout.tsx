@@ -6,19 +6,19 @@ import { AppHeader } from '@/components/layout/app-header';
 import { useUser } from '@/hooks/use-user';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const { user } = useUser();
+  const { user, loading } = useUser();
   const router = useRouter();
 
   useEffect(() => {
-    if (user === null) {
+    if (!loading && user === null) {
       router.replace('/login');
     }
-  }, [user, router]);
+  }, [user, loading, router]);
   
-  if (!user) {
+  if (loading || !user) {
     return (
        <div className="flex h-screen w-full items-center justify-center bg-background">
-         <p>الرجوع إلى صفحة الدخول...</p>
+         <p>التحقق من المستخدم...</p>
        </div>
     );
   }

@@ -11,15 +11,31 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Logo } from '@/components/logo';
+import { useEffect } from 'react';
 
 export default function LoginPage() {
-  const { login } = useUser();
+  const { login, user, loading } = useUser();
   const router = useRouter();
+
+  useEffect(() => {
+    // If done loading and user is logged in, redirect to home
+    if (!loading && user) {
+      router.replace('/');
+    }
+  }, [user, loading, router]);
 
   const handleLogin = (role: 'admin' | 'distributor') => {
     login(role);
-    router.replace('/');
   };
+
+  // While loading, or if user is logged in (and redirecting), show loading.
+  if (loading || user) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center bg-background">
+        <p>جار التحميل...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
