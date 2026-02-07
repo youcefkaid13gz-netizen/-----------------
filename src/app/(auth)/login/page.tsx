@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/card';
 import { Logo } from '@/components/logo';
 import { useEffect } from 'react';
+import { appSettings } from '@/app/settings';
 
 export default function LoginPage() {
   const { login, user, loading } = useUser();
@@ -43,7 +44,7 @@ export default function LoginPage() {
         <CardHeader className="items-center text-center">
           <Logo className="mb-4" />
           <CardTitle className="text-2xl font-bold">
-            مرحباً بك في نظام تتبع الرحمة
+            مرحباً بك في {appSettings.appName}
           </CardTitle>
           <CardDescription>
             يرجى تحديد دورك للمتابعة

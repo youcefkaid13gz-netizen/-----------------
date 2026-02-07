@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { appSettings } from '@/app/settings';
 import { cn } from '@/lib/utils';
 
 type LogoProps = {
@@ -7,7 +7,7 @@ type LogoProps = {
 };
 
 export function Logo({ className }: LogoProps) {
-  const logoImage = PlaceHolderImages.find((img) => img.id === 'logo');
+  const logoImage = appSettings.logo;
 
   return (
     <div className={cn('flex items-center gap-3', className)}>
@@ -22,7 +22,7 @@ export function Logo({ className }: LogoProps) {
         />
       )}
       <span className="text-lg font-bold text-foreground">
-        مطعم الرحمة تيانت
+        {appSettings.restaurantName}
       </span>
     </div>
   );

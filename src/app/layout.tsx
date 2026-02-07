@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 import { UserProvider } from '@/hooks/use-user';
+import { appSettings } from './settings';
 
 export const metadata: Metadata = {
-  title: 'Rahmat Tiyent Tracker',
-  description: 'نظام إدارة توزيع وجبات مطعم الرحمة تيانت',
+  title: appSettings.appName,
+  description: appSettings.appDescription,
 };
 
 export default function RootLayout({

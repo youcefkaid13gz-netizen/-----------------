@@ -13,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useRouter } from 'next/navigation';
+import { appSettings } from '@/app/settings';
 
 export function BeneficiaryForm() {
   const router = useRouter();
@@ -98,7 +99,7 @@ export function BeneficiaryForm() {
                 width={200}
                 height={200}
                 />
-                <p className="text-sm text-muted-foreground">مطعم الرحمة تيانت</p>
+                <p className="text-sm text-muted-foreground">{appSettings.restaurantName}</p>
             </div>
             <div className="flex gap-2">
               <Button variant="outline" onClick={() => setShowQr(false)}>
